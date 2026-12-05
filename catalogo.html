@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/png" href="assets/images/brand/favicon.png">
+    <link rel="apple-touch-icon" href="assets/images/brand/favicon.png">
+    <meta name="theme-color" content="#c96f7d">
+    <meta name="description" content="Catálogo Momentus: foto ímãs, lembrancinhas e presentes personalizados.">
+    <title>Catálogo | Momentus</title>
+    <link rel="stylesheet" href="assets/css/catalogo.css">
+  </head>
+  <body>
+    <header class="catalog-header">
+      <a class="catalog-logo" href="catalogo.html" aria-label="Atualizar o catálogo e voltar ao topo">
+        <img src="assets/images/brand/momentus-logo-transparent.png" alt="Momentus — Memórias que ficam" width="1536" height="1024">
+      </a>
+      <button class="header-search-button" id="header-search-button" type="button" aria-label="Abrir busca do catálogo" aria-controls="header-search-panel" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
+      </button>
+      <button class="header-cart-button" id="cart-button" type="button" aria-label="Abrir carrinho" aria-controls="cart-dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.1 10.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L21 7H6"></path><circle cx="9.5" cy="19" r="1.25"></circle><circle cx="17.5" cy="19" r="1.25"></circle></svg>
+        <span class="header-cart-count" id="cart-count" hidden>0</span>
+      </button>
+      <form class="header-search-panel" id="header-search-panel" role="search" hidden>
+        <label for="header-search-input">Buscar produto</label>
+        <div class="header-search-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
+          <input id="header-search-input" type="search" placeholder="Digite o nome do produto" autocomplete="off">
+          <button class="header-search-close" type="button" aria-label="Fechar busca">×</button>
+        </div>
+      </form>
+    </header>
+
+    <main>
+      <section class="catalog-hero" aria-labelledby="catalog-title">
+        <div class="catalog-hero__copy">
+          <h1 id="catalog-title">
+            <span>Suas fotos viram</span>
+            <span>ímãs e presentes</span>
+          </h1>
+          <p>
+            <span>Feitos com carinho, do seu</span>
+            <span>jeito.</span>
+          </p>
+          <a class="catalog-hero__action" href="https://wa.me/5581971176297?text=Ol%C3%A1%2C%20quero%20personalizar%20um%20produto%20da%20Momentus." target="_blank" rel="noreferrer">Personalizar no WhatsApp</a>
+        </div>
+        <div class="catalog-hero__magnets" aria-hidden="true">
+          <img class="hero-magnet hero-magnet--square-one" src="assets/images/marquee/ima-quadrado-aniversario.png" alt="" width="1312" height="1199">
+          <img class="hero-magnet hero-magnet--square-two" src="assets/images/marquee/ima-quadrado-familia.png" alt="" width="1312" height="1199">
+          <img class="hero-magnet hero-magnet--round" src="assets/images/marquee/ima-redondo-casamento.png" alt="" width="1254" height="1254">
+        </div>
+      </section>
+
+      <section class="catalog-tools" aria-label="Busca e filtros do catálogo">
+        <label class="search-field">
+          <span class="sr-only">Buscar produto</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+          <input id="catalog-search" type="search" placeholder="Buscar no catálogo" autocomplete="off">
+        </label>
+        <div class="category-filters" role="group" aria-label="Filtrar por categoria">
+          <button class="filter-chip is-active" type="button" data-filter="todos" aria-pressed="true">
+            <svg class="filter-chip__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+            <span>Todos</span>
+          </button>
+          <button class="filter-chip" type="button" data-filter="foto-imas">
+            <svg class="filter-chip__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4 12 2-2.5 15-12-2z"></path><path d="m5.5 16 10.5 2"></path><path d="M11.75 14.5s-3.6-2.1-3.6-4.25c0-2.05 2.55-2.65 3.6-.95 1.05-1.7 3.6-1.1 3.6.95 0 2.15-3.6 4.25-3.6 4.25Z"></path></svg>
+            <span>Ímãs</span>
+          </button>
+          <button class="filter-chip" type="button" data-filter="lembrancinhas">
+            <svg class="filter-chip__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9h10l2 12H5z"></path><path d="M12 9V4m0 2c-1.5-3-5-2.5-4 0 1 2 4 0 4 0Zm0 0c1.5-3 5-2.5 4 0-1 2-4 0-4 0Z"></path><path d="M12 17s-3-1.7-3-3.5c0-1.5 2-2 3-.5 1-1.5 3-1 3 .5 0 1.8-3 3.5-3 3.5Z"></path></svg>
+            <span>Lembrancinhas</span>
+          </button>
+          <button class="filter-chip" type="button" data-filter="presentes">
+            <svg class="filter-chip__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="1"></rect><path d="M12 9v12M3 13h18M12 9c-4 0-6-1-6-3 0-3 5-2 6 3Zm0 0c4 0 6-1 6-3 0-3-5-2-6 3Z"></path></svg>
+            <span>Presentes</span>
+          </button>
+          <button class="filter-chip" type="button" data-filter="edicao-natal">
+            <svg class="filter-chip__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 1 2 2 .3-1.5 1.5.4 2.2L12 7l-1.9 1 .4-2.2L9 4.3l2-.3zM12 7 8 12h2l-4 5h3l-4 5h14l-4-5h3l-4-5h2zM12 22v-3"></path></svg>
+            <span>Edição de Natal</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="catalog-section" aria-labelledby="products-heading">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Catálogo completo</span>
+            <h2 id="products-heading">Escolha o seu favorito</h2>
+          </div>
+        </div>
+
+        <div class="product-grid" id="product-grid">
+          <article class="product-card" data-category="edicao-natal" data-search="árvore de memória natal fotos presente">
+            <button class="product-card__image" type="button" data-product="arvore-de-memoria" aria-label="Ver detalhes de Árvore de memória">
+              <img src="assets/images/catalog/arvore-de-memoria.jpg" alt="Árvore de memória personalizada com fotografias" width="900" height="1200">
+            </button>
+            <div class="product-card__content">
+              <span class="product-card__category">Edição Natal</span>
+              <h3>Árvore de memória</h3>
+              <div class="product-card__price"><strong>R$ 144,00</strong></div>
+              <button class="details-button" type="button" data-product="arvore-de-memoria">Ver detalhes</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="foto-imas" data-search="foto ímã redondo imã personalizado">
+            <button class="product-card__image" type="button" data-product="foto-ima-redondo" aria-label="Ver detalhes de Foto ímã redondo">
+              <img src="assets/images/catalog/foto-ima-redondo-01.jpg" alt="Foto ímã redondo personalizado" width="188" height="250">
+            </button>
+            <div class="product-card__content">
+              <span class="product-card__category">Foto ímãs</span>
+              <h3>Foto ímã redondo</h3>
+              <div class="product-card__price"><strong>R$ 12,90</strong></div>
+              <button class="details-button" type="button" data-product="foto-ima-redondo">Ver detalhes</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="foto-imas" data-search="calendário magnético personalizado foto ímã">
+            <button class="product-card__image" type="button" data-product="calendario-magnetico" aria-label="Ver detalhes de Calendário magnético personalizado">
+              <img src="assets/images/catalog/calendario-magnetico-01.jpg" alt="Calendários magnéticos personalizados com fotografia" width="188" height="250">
+            </button>
+            <div class="product-card__content">
+              <span class="product-card__category">Foto ímãs</span>
+              <h3>Calendário magnético personalizado</h3>
+              <div class="product-card__price"><strong>R$ 118,80</strong></div>
+              <button class="details-button" type="button" data-product="calendario-magnetico">Ver detalhes</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="lembrancinhas" data-search="lembrancinha formatura formando terceiro ano escolar">
+            <span class="sale-badge">-19%</span>
+            <button class="product-card__image" type="button" data-product="lembrancinha-formatura" aria-label="Ver detalhes de Lembrancinha de Formatura">
+              <img src="assets/images/catalog/lembrancinha-formatura-01.jpg" alt="Lembrancinha de formatura personalizada com fotografia" width="900" height="1200">
+            </button>
+            <div class="product-card__content">
+              <span class="product-card__category">Lembrancinhas</span>
+              <h3>Lembrancinha de Formatura</h3>
+              <div class="product-card__price"><del>R$ 52,45</del><strong>R$ 42,45</strong></div>
+              <button class="details-button" type="button" data-product="lembrancinha-formatura">Ver detalhes</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="presentes" data-search="caixa presente magnética personalizada natal casamento">
+            <button class="product-card__image" type="button" data-product="caixa-presente" aria-label="Ver detalhes de Caixa de presente magnética">
+              <img src="assets/images/catalog/caixa-de-presente-magnetica.jpg" alt="Caixa de presente magnética personalizada com fotos" width="900" height="1200">
+            </button>
+            <div class="product-card__content">
+              <span class="product-card__category">Presentes</span>
+              <h3>Caixa de presente magnética</h3>
+              <div class="product-card__price"><strong>R$ 72,99</strong></div>
+              <button class="details-button" type="button" data-product="caixa-presente">Ver detalhes</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="lembrancinhas" data-search="lembrancinha abc formatura alfabetização escolar">
+            <span class="sale-badge">-19%</span>
+            <button class="product-card__image" type="button" data-product="lembrancinha-abc" aria-label="Ver detalhes de Lembrancinha do ABC">
+              <img src="assets/images/catalog/lembrancinha-abc-01.jpg" alt="Lembrancinha do ABC personalizada com fotografia" width="188" height="250">
+            </button>
+            <div class="product-card__content">
+              <span class="product-card__category">Lembrancinhas</span>
+              <h3>Lembrancinha do ABC</h3>
+              <div class="product-card__price"><del>R$ 52,45</del><strong>R$ 42,45</strong></div>
+              <button class="details-button" type="button" data-product="lembrancinha-abc">Ver detalhes</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="edicao-natal" data-search="lembrancinha natal ímã personalizado fotos cartão">
+            <span class="sale-badge">-19%</span>
+            <button class="product-card__image" type="button" data-product="lembrancinha-natal" aria-label="Ver detalhes de Lembrancinha de Natal com ímã">
+              <img src="assets/images/catalog/lembrancinha-natal-01.jpg" alt="Lembrancinha de Natal personalizada com ímã" width="188" height="250">
+            </button>
+            <div class="product-card__content">
+              <span class="product-card__category">Edição Natal</span>
+              <h3>Lembrancinha de Natal com ímã</h3>
+              <div class="product-card__price"><del>R$ 52,45</del><strong>R$ 42,45</strong></div>
+              <button class="details-button" type="button" data-product="lembrancinha-natal">Ver detalhes</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="edicao-natal" data-search="enfeite natal bóton boton personalizado árvore foto">
+            <span class="sale-badge">-16%</span>
+            <button class="product-card__image" type="button" data-product="enfeite-natal" aria-label="Ver detalhes de Enfeite de Natal com bóton">
+              <img src="assets/images/catalog/enfeite-natal-boton-01.jpg" alt="Enfeites de Natal com bóton personalizado e laço vermelho" width="188" height="250">
+            </button>
+            <div class="product-card__content">
+              <span class="product-card__category">Edição Natal</span>
+              <h3>Enfeite de Natal com bóton</h3>
+              <div class="product-card__price"><del>R$ 62,45</del><strong>R$ 52,45</strong></div>
+              <button class="details-button" type="button" data-product="enfeite-natal">Ver detalhes</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="foto-imas" data-search="mosaico magnético foto personalizado presente">
+            <span class="sale-badge">-14%</span>
+            <button class="product-card__image" type="button" data-product="mosaico-magnetico" aria-label="Ver detalhes de Mosaico magnético">
+              <img src="assets/images/catalog/mosaico-magnetico.jpg" alt="Mosaico magnético personalizado formando uma fotografia" width="900" height="1200">
+            </button>
+            <div class="product-card__content">
+              <span class="product-card__category">Foto ímãs</span>
+              <h3>Mosaico magnético</h3>
+              <div class="product-card__price"><del>R$ 80,00</del><strong>R$ 68,40</strong></div>
+              <button class="details-button" type="button" data-product="mosaico-magnetico">Ver detalhes</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="foto-imas" data-search="foto ímã quadrado imã personalizado">
+            <span class="sale-badge">-19%</span>
+            <button class="product-card__image" type="button" data-product="foto-ima-quadrado" aria-label="Ver detalhes de Foto ímã quadrado">
+              <img src="assets/images/catalog/foto-ima-quadrado-01.jpg" alt="Foto ímã quadrado personalizado" width="188" height="250">
+            </button>
+            <div class="product-card__content">
+              <span class="product-card__category">Foto ímãs</span>
+              <h3>Foto ímã quadrado</h3>
+              <div class="product-card__price"><del>R$ 15,90</del><strong>R$ 12,90</strong></div>
+              <button class="details-button" type="button" data-product="foto-ima-quadrado">Ver detalhes</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="edicao-natal" data-search="enfeite natal ímã personalizado biscoito bola floco de neve">
+            <button class="product-card__image" type="button" data-product="enfeite-natal-ima" aria-label="Ampliar imagem de Enfeite de Natal com ímã personalizado">
+              <img src="assets/images/catalog/enfeite-natal-ima-01.jpg" alt="Enfeite de Natal com foto ímã personalizado" width="250" height="250">
+            </button>
+            <div class="product-card__content">
+              <span class="product-card__category">Edição Natal</span>
+              <h3>Enfeite de Natal com ímã personalizado</h3>
+              <div class="product-card__price"><strong>R$ 19,90</strong></div>
+              <button class="details-button" type="button" data-product="enfeite-natal-ima">Ver detalhes</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="edicao-natal" data-search="trenó treno natal três 3 foto ímãs personalizados papai noel">
+            <button class="product-card__image" type="button" data-product="treno-natal-imas" aria-label="Ampliar imagem de Trenó de Natal com ímã personalizado">
+              <img src="assets/images/catalog/treno-natal-imas.png" alt="Trenó de Natal com três foto ímãs personalizados" width="1254" height="1254">
+            </button>
+            <div class="product-card__content">
+              <span class="product-card__category">Edição Natal</span>
+              <h3>Trenó de Natal com ímã personalizado</h3>
+              <div class="product-card__price"><strong>R$ 65,70</strong></div>
+              <button class="details-button" type="button" data-product="treno-natal-imas">Ver detalhes</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="edicao-natal" data-search="guirlanda natal seis 6 foto ímãs personalizados">
+            <button class="product-card__image" type="button" data-product="guirlanda-natal-imas" aria-label="Ampliar imagem de Guirlanda de Natal com ímãs personalizados">
+              <img src="assets/images/catalog/guirlanda-natal-imas.png" alt="Guirlanda de Natal com seis foto ímãs personalizados" width="1254" height="1254">
+            </button>
+            <div class="product-card__content">
+              <span class="product-card__category">Edição Natal</span>
+              <h3>Guirlanda de Natal com ímãs personalizados</h3>
+              <div class="product-card__price"><strong>R$ 109,90</strong></div>
+              <button class="details-button" type="button" data-product="guirlanda-natal-imas">Ver detalhes</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <img src="assets/images/brand/momentus-heart.png" alt="" width="1254" height="1254" aria-hidden="true">
+          <h3>Nenhum produto encontrado</h3>
+          <p>Tente outro termo ou selecione uma categoria diferente.</p>
+          <button type="button" id="clear-filters">Limpar filtros</button>
+        </div>
+
+        <div class="all-products-action">
+          <a href="produtos.html">Todos os Produtos</a>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="catalog-footer">
+      <div class="catalog-footer__content">
+        <a class="catalog-footer__brand" href="index.html" aria-label="Ir para a página inicial da Momentus">
+          <img src="assets/images/brand/momentus-logo-transparent.png" alt="Momentus" width="1536" height="1024">
+          <span>Memórias que ficam</span>
+        </a>
+
+        <section class="catalog-footer__group" aria-labelledby="footer-social-title">
+          <h2 id="footer-social-title">Redes sociais</h2>
+          <ul class="catalog-footer__social-list">
+            <li>
+              <a href="https://www.instagram.com/momentus26_/" target="_blank" rel="noreferrer" aria-label="Instagram da Momentus">
+                <svg class="catalog-footer__instagram-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <circle class="catalog-footer__instagram-dot" cx="17.25" cy="6.75" r="1"></circle>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://wa.me/5581971176297" target="_blank" rel="noreferrer" aria-label="WhatsApp da Momentus">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M3.50002 12C3.50002 7.30558 7.3056 3.5 12 3.5C16.6944 3.5 20.5 7.30558 20.5 12C20.5 16.6944 16.6944 20.5 12 20.5C10.3278 20.5 8.77127 20.0182 7.45798 19.1861C7.21357 19.0313 6.91408 18.9899 6.63684 19.0726L3.75769 19.9319L4.84173 17.3953C4.96986 17.0955 4.94379 16.7521 4.77187 16.4751C3.9657 15.176 3.50002 13.6439 3.50002 12ZM12 1.5C6.20103 1.5 1.50002 6.20101 1.50002 12C1.50002 13.8381 1.97316 15.5683 2.80465 17.0727L1.08047 21.107C0.928048 21.4637 0.99561 21.8763 1.25382 22.1657C1.51203 22.4552 1.91432 22.5692 2.28599 22.4582L6.78541 21.1155C8.32245 21.9965 10.1037 22.5 12 22.5C17.799 22.5 22.5 17.799 22.5 12C22.5 6.20101 17.799 1.5 12 1.5ZM14.2925 14.1824L12.9783 15.1081C12.3628 14.7575 11.6823 14.2681 10.9997 13.5855C10.2901 12.8759 9.76402 12.1433 9.37612 11.4713L10.2113 10.7624C10.5697 10.4582 10.6678 9.94533 10.447 9.53028L9.38284 7.53028C9.23954 7.26097 8.98116 7.0718 8.68115 7.01654C8.38113 6.96129 8.07231 7.046 7.84247 7.24659L7.52696 7.52195C6.76823 8.18414 6.3195 9.2723 6.69141 10.3741C7.07698 11.5163 7.89983 13.314 9.58552 14.9997C11.3991 16.8133 13.2413 17.5275 14.3186 17.8049C15.1866 18.0283 16.008 17.7288 16.5868 17.2572L17.1783 16.7752C17.4313 16.5691 17.5678 16.2524 17.544 15.9269C17.5201 15.6014 17.3389 15.308 17.0585 15.1409L15.3802 14.1409C15.0412 13.939 14.6152 13.9552 14.2925 14.1824Z"></path>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <section class="catalog-footer__group" aria-labelledby="footer-institutional-title">
+          <h2 id="footer-institutional-title">Institucional</h2>
+          <ul>
+            <li><a href="quem-somos.html">Quem somos</a></li>
+          </ul>
+        </section>
+      </div>
+      <small>© 2026 Momentus. Produtos personalizados feitos com amor.</small>
+    </footer>
+
+    <a class="floating-whatsapp" href="https://wa.me/5581971176297?text=Ol%C3%A1%2C%20vim%20pelo%20cat%C3%A1logo%20da%20Momentus." target="_blank" rel="noreferrer" aria-label="Falar com a Momentus pelo WhatsApp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.25a9.5 9.5 0 0 0-8.23 14.25L2.5 21.5l5.13-1.2A9.5 9.5 0 1 0 12 2.25Zm0 17a7.45 7.45 0 0 1-3.8-1.04l-.35-.2-2.7.63.67-2.61-.23-.37A7.5 7.5 0 1 1 12 19.25Zm4.12-5.61c-.23-.12-1.33-.66-1.54-.73-.2-.08-.35-.12-.5.11-.14.23-.57.73-.7.88-.12.15-.25.17-.47.06-.22-.12-.94-.35-1.8-1.1a6.7 6.7 0 0 1-1.24-1.55c-.13-.23-.01-.35.1-.46.1-.1.22-.26.33-.39.11-.13.15-.23.22-.38.08-.15.04-.29-.02-.4-.05-.12-.49-1.2-.68-1.64-.18-.43-.36-.37-.5-.38h-.42c-.15 0-.38.06-.58.29-.2.22-.77.75-.77 1.84s.8 2.14.9 2.29c.12.15 1.56 2.38 3.78 3.34.53.23.94.36 1.26.46.53.17 1.01.15 1.4.09.42-.07 1.32-.54 1.5-1.06.19-.52.19-.97.13-1.06-.05-.1-.2-.15-.42-.26Z"></path></svg>
+    </a>
+
+    <dialog class="product-dialog" id="product-dialog" aria-labelledby="dialog-title">
+      <button class="dialog-close" type="button" aria-label="Fechar detalhes">×</button>
+      <div class="dialog-layout">
+        <div class="dialog-gallery" id="dialog-gallery">
+          <button class="dialog-gallery__image" id="dialog-image-button" type="button" aria-label="Ampliar imagem do produto">
+            <img id="dialog-image" src="assets/images/catalog/arvore-de-memoria.jpg" alt="" width="900" height="1200">
+          </button>
+          <button class="gallery-arrow gallery-arrow--previous" id="dialog-gallery-previous" type="button" aria-label="Ver imagem anterior">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg>
+          </button>
+          <button class="gallery-arrow gallery-arrow--next" id="dialog-gallery-next" type="button" aria-label="Ver próxima imagem">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg>
+          </button>
+          <span class="dialog-gallery__counter" id="dialog-gallery-counter" aria-live="polite"></span>
+        </div>
+        <div class="dialog-content">
+          <span class="eyebrow" id="dialog-category"></span>
+          <h2 id="dialog-title"></h2>
+          <div class="dialog-price" id="dialog-price"></div>
+          <div class="dialog-purchase">
+            <label for="dialog-variant-select">Escolha a quantidade</label>
+            <select id="dialog-variant-select"></select>
+            <button class="dialog-add-cart" id="dialog-add-cart" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.1 10.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L21 7H6"></path><circle cx="9.5" cy="19" r="1.25"></circle><circle cx="17.5" cy="19" r="1.25"></circle></svg>
+              <span>Adicionar ao carrinho</span>
+            </button>
+          </div>
+          <a id="dialog-whatsapp" href="https://wa.me/5581971176297" target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.25a9.5 9.5 0 0 0-8.23 14.25L2.5 21.5l5.13-1.2A9.5 9.5 0 1 0 12 2.25Zm0 17a7.45 7.45 0 0 1-3.8-1.04l-.35-.2-2.7.63.67-2.61-.23-.37A7.5 7.5 0 1 1 12 19.25Zm4.12-5.61c-.23-.12-1.33-.66-1.54-.73-.2-.08-.35-.12-.5.11-.14.23-.57.73-.7.88-.12.15-.25.17-.47.06-.22-.12-.94-.35-1.8-1.1a6.7 6.7 0 0 1-1.24-1.55c-.13-.23-.01-.35.1-.46.1-.1.22-.26.33-.39.11-.13.15-.23.22-.38.08-.15.04-.29-.02-.4-.05-.12-.49-1.2-.68-1.64-.18-.43-.36-.37-.5-.38h-.42c-.15 0-.38.06-.58.29-.2.22-.77.75-.77 1.84s.8 2.14.9 2.29c.12.15 1.56 2.38 3.78 3.34.53.23.94.36 1.26.46.53.17 1.01.15 1.4.09.42-.07 1.32-.54 1.5-1.06.19-.52.19-.97.13-1.06-.05-.1-.2-.15-.42-.26Z"></path></svg>
+            <span>Pedir no WhatsApp</span>
+          </a>
+          <section class="dialog-information" aria-labelledby="dialog-information-title">
+            <h3 id="dialog-information-title">Informações</h3>
+            <div id="dialog-details"></div>
+          </section>
+          <small>Prazo, medidas, quantidade e disponibilidade são confirmados no atendimento.</small>
+          <section class="dialog-related" aria-labelledby="dialog-related-title">
+            <h3 id="dialog-related-title">Outros produtos</h3>
+            <div class="dialog-related__grid" id="dialog-related-products"></div>
+          </section>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="image-lightbox" id="image-lightbox" aria-label="Imagem ampliada do produto">
+      <button class="image-lightbox__close" type="button" aria-label="Fechar imagem ampliada">×</button>
+      <button class="image-lightbox__arrow image-lightbox__arrow--previous" id="image-lightbox-previous" type="button" aria-label="Ver imagem anterior">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg>
+      </button>
+      <img id="image-lightbox-content" src="assets/images/catalog/arvore-de-memoria.jpg" alt="" width="900" height="1200">
+      <button class="image-lightbox__arrow image-lightbox__arrow--next" id="image-lightbox-next" type="button" aria-label="Ver próxima imagem">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg>
+      </button>
+      <span class="image-lightbox__counter" id="image-lightbox-counter" aria-live="polite"></span>
+    </dialog>
+
+    <dialog class="variant-dialog" id="variant-dialog" aria-labelledby="variant-dialog-title">
+      <button class="variant-dialog__close" type="button" aria-label="Fechar seleção">×</button>
+      <div class="variant-dialog__product">
+        <img id="variant-dialog-image" src="assets/images/catalog/arvore-de-memoria.jpg" alt="" width="180" height="180">
+        <div>
+          <span class="eyebrow">Adicionar ao carrinho</span>
+          <h2 id="variant-dialog-title"></h2>
+        </div>
+      </div>
+      <form id="variant-form">
+        <label for="variant-select">Escolha a quantidade</label>
+        <select id="variant-select" required></select>
+        <label for="variant-cart-quantity">Quantidade deste item</label>
+        <div class="quantity-stepper">
+          <button type="button" id="variant-quantity-decrease" aria-label="Diminuir quantidade">−</button>
+          <input id="variant-cart-quantity" type="number" value="1" min="1" max="99" inputmode="numeric">
+          <button type="button" id="variant-quantity-increase" aria-label="Aumentar quantidade">+</button>
+        </div>
+        <button class="variant-dialog__add" type="submit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.1 10.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L21 7H6"></path><circle cx="9.5" cy="19" r="1.25"></circle><circle cx="17.5" cy="19" r="1.25"></circle></svg>
+          <span>Adicionar ao carrinho</span>
+        </button>
+      </form>
+    </dialog>
+
+    <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+      <div class="cart-dialog__header">
+        <div>
+          <span class="eyebrow">Seu pedido</span>
+          <h2 id="cart-title">Carrinho</h2>
+        </div>
+        <button class="cart-dialog__close" type="button" aria-label="Fechar carrinho">×</button>
+      </div>
+      <div class="cart-empty" id="cart-empty">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.1 10.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L21 7H6"></path><circle cx="9.5" cy="19" r="1.25"></circle><circle cx="17.5" cy="19" r="1.25"></circle></svg>
+        <strong>Seu carrinho está vazio</strong>
+        <p>Escolha um produto e selecione a quantidade desejada.</p>
+      </div>
+      <div class="cart-items" id="cart-items" hidden></div>
+      <div class="cart-summary" id="cart-summary" hidden>
+        <div><span>Total</span><strong id="cart-total">R$ 0,00</strong></div>
+        <a id="cart-checkout" href="https://wa.me/5581971176297" target="_blank" rel="noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.25a9.5 9.5 0 0 0-8.23 14.25L2.5 21.5l5.13-1.2A9.5 9.5 0 1 0 12 2.25Zm0 17a7.45 7.45 0 0 1-3.8-1.04l-.35-.2-2.7.63.67-2.61-.23-.37A7.5 7.5 0 1 1 12 19.25Zm4.12-5.61c-.23-.12-1.33-.66-1.54-.73-.2-.08-.35-.12-.5.11-.14.23-.57.73-.7.88-.12.15-.25.17-.47.06-.22-.12-.94-.35-1.8-1.1a6.7 6.7 0 0 1-1.24-1.55c-.13-.23-.01-.35.1-.46.1-.1.22-.26.33-.39.11-.13.15-.23.22-.38.08-.15.04-.29-.02-.4-.05-.12-.49-1.2-.68-1.64-.18-.43-.36-.37-.5-.38h-.42c-.15 0-.38.06-.58.29-.2.22-.77.75-.77 1.84s.8 2.14.9 2.29c.12.15 1.56 2.38 3.78 3.34.53.23.94.36 1.26.46.53.17 1.01.15 1.4.09.42-.07 1.32-.54 1.5-1.06.19-.52.19-.97.13-1.06-.05-.1-.2-.15-.42-.26Z"></path></svg>
+          <span>Finalizar pelo WhatsApp</span>
+        </a>
+        <button id="clear-cart" type="button">Limpar carrinho</button>
+      </div>
+    </dialog>
+
+    <div class="cart-toast" id="cart-toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="assets/js/site-header.js"></script>
+    <script src="assets/js/catalogo.js"></script>
+  </body>
+</html>

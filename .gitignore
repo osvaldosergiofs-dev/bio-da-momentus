@@ -1,0 +1,15 @@
+# Arquivos locais e temporários
+.file-versions/
+.od-frames/
+.od-skills/
+%SystemDrive%/
+index.html.artifact.json
+
+# Materiais de importação que não fazem parte do site final
+catalog-import/
+imas-separados.zip
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.vscode/

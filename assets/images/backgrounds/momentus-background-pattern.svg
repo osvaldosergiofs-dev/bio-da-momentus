@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="858" height="1832" viewBox="0 0 858 1832" fill="none">
+  <defs>
+    <path id="heart-line" d="M-46 174C48 64 121 107 190 130C264 148 338 95 430 -12" />
+  </defs>
+  <g stroke="#EB8F9E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.52">
+    <use href="#heart-line" transform="translate(-25 350)" />
+    <use href="#heart-line" transform="translate(894 600) scale(-1 1)" />
+    <use href="#heart-line" transform="translate(-62 1165) scale(.85)" />
+    <use href="#heart-line" transform="translate(897 1423) scale(-.9 .9)" />
+  </g>
+</svg>
