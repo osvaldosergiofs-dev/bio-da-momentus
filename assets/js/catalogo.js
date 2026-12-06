@@ -315,9 +315,54 @@ let dialogGalleryIndex = 0;
 let lightboxImages = [];
 let lightboxIndex = 0;
 let lightboxAlt = "";
+const dialogScrollHints = new Map();
 
 const CART_STORAGE_KEY = "momentus-cart-v1";
 let cart = loadCart();
+
+function refreshDialogScrollHint(targetDialog) {
+  const hint = dialogScrollHints.get(targetDialog);
+  if (!hint) return;
+
+  const remainingScroll = targetDialog.scrollHeight - targetDialog.clientHeight - targetDialog.scrollTop;
+  const shouldShow = targetDialog.open && remainingScroll > 18;
+  hint.hidden = !shouldShow;
+  if (!shouldShow) return;
+
+  const dialogBounds = targetDialog.getBoundingClientRect();
+  const stickyFooter = targetDialog.querySelector(".cart-summary:not([hidden])");
+  const footerOffset = stickyFooter?.offsetHeight || 0;
+  hint.style.left = `${dialogBounds.left + (dialogBounds.width / 2)}px`;
+  hint.style.top = `${Math.max(dialogBounds.top + 72, dialogBounds.bottom - footerOffset - 64)}px`;
+}
+
+function addDialogScrollHint(targetDialog) {
+  const hint = document.createElement("button");
+  hint.className = "dialog-scroll-hint";
+  hint.type = "button";
+  hint.hidden = true;
+  hint.setAttribute("aria-label", "Rolar para ver mais informações");
+  hint.title = "Role para ver mais";
+  hint.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>`;
+  targetDialog.append(hint);
+  dialogScrollHints.set(targetDialog, hint);
+
+  hint.addEventListener("click", () => {
+    targetDialog.scrollBy({
+      top: Math.max(220, targetDialog.clientHeight * 0.65),
+      behavior: "smooth"
+    });
+  });
+  targetDialog.addEventListener("scroll", () => refreshDialogScrollHint(targetDialog), { passive: true });
+  targetDialog.addEventListener("close", () => {
+    hint.hidden = true;
+  });
+}
+
+[dialog, variantDialog, cartDialog].forEach(addDialogScrollHint);
+window.addEventListener("resize", () => {
+  dialogScrollHints.forEach((hint, targetDialog) => refreshDialogScrollHint(targetDialog));
+});
 
 function normalizeText(value) {
   return value
@@ -327,7 +372,6 @@ function normalizeText(value) {
     .trim();
 }
 
-const whatsappIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.25a9.5 9.5 0 0 0-8.23 14.25L2.5 21.5l5.13-1.2A9.5 9.5 0 1 0 12 2.25Zm0 17a7.45 7.45 0 0 1-3.8-1.04l-.35-.2-2.7.63.67-2.61-.23-.37A7.5 7.5 0 1 1 12 19.25Zm4.12-5.61c-.23-.12-1.33-.66-1.54-.73-.2-.08-.35-.12-.5.11-.14.23-.57.73-.7.88-.12.15-.25.17-.47.06-.22-.12-.94-.35-1.8-1.1a6.7 6.7 0 0 1-1.24-1.55c-.13-.23-.01-.35.1-.46.1-.1.22-.26.33-.39.11-.13.15-.23.22-.38.08-.15.04-.29-.02-.4-.05-.12-.49-1.2-.68-1.64-.18-.43-.36-.37-.5-.38h-.42c-.15 0-.38.06-.58.29-.2.22-.77.75-.77 1.84s.8 2.14.9 2.29c.12.15 1.56 2.38 3.78 3.34.53.23.94.36 1.26.46.53.17 1.01.15 1.4.09.42-.07 1.32-.54 1.5-1.06.19-.52.19-.97.13-1.06-.05-.1-.2-.15-.42-.26Z"></path></svg>`;
 const cartIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.1 10.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L21 7H6"></path><circle cx="9.5" cy="19" r="1.25"></circle><circle cx="17.5" cy="19" r="1.25"></circle></svg>`;
 
 const currencyFormatter = new Intl.NumberFormat("pt-BR", {
@@ -457,6 +501,32 @@ function buildWhatsAppOrder(total) {
   ].join("\n");
 }
 
+function buildWhatsAppProductOrder(productId, variantId) {
+  const product = products[productId];
+  const variant = getVariant(productId, variantId);
+  if (!product || !variant) return "Olá! Quero fazer um pedido na Momentus.";
+
+  return [
+    "Olá! Quero fazer este pedido na Momentus:",
+    "",
+    `1. ${product.name}`,
+    `   Opção: ${variant.label}`,
+    "   Quantidade: 1",
+    `   Subtotal: ${formatCurrency(variant.price)}`,
+    "",
+    `Total do pedido: ${formatCurrency(variant.price)}`,
+    "",
+    "Podemos confirmar a disponibilidade e os detalhes da personalização?"
+  ].join("\n");
+}
+
+function updateDialogWhatsAppLink() {
+  const productId = dialog.dataset.productId;
+  if (!productId) return;
+  const message = buildWhatsAppProductOrder(productId, dialogVariantSelect.value);
+  dialog.querySelector("#dialog-whatsapp").href = `https://wa.me/5581971176297?text=${encodeURIComponent(message)}`;
+}
+
 function renderCart() {
   const itemCount = cart.reduce((total, item) => total + item.quantity, 0);
   const hasItems = cart.length > 0;
@@ -473,6 +543,7 @@ function renderCart() {
     cartItems.replaceChildren();
     cartTotal.textContent = formatCurrency(0);
     cartCheckout.href = "https://wa.me/5581971176297";
+    requestAnimationFrame(() => refreshDialogScrollHint(cartDialog));
     return;
   }
 
@@ -538,6 +609,7 @@ function renderCart() {
   cartItems.replaceChildren(...itemElements);
   cartTotal.textContent = formatCurrency(total);
   cartCheckout.href = `https://wa.me/5581971176297?text=${encodeURIComponent(buildWhatsAppOrder(total))}`;
+  requestAnimationFrame(() => refreshDialogScrollHint(cartDialog));
 }
 
 productCards.forEach((card) => {
@@ -563,15 +635,6 @@ productCards.forEach((card) => {
   summary.className = "product-card__summary";
   summary.textContent = product.summary;
   detailsButton.before(summary);
-
-  const message = `Olá! Quero pedir ${product.name} (${product.price}).`;
-  const orderLink = document.createElement("a");
-  orderLink.className = "product-card__whatsapp";
-  orderLink.href = `https://wa.me/5581971176297?text=${encodeURIComponent(message)}`;
-  orderLink.target = "_blank";
-  orderLink.rel = "noreferrer";
-  orderLink.innerHTML = `${whatsappIcon}<span>Pedir no WhatsApp</span>`;
-  detailsButton.after(orderLink);
 });
 
 function updateCatalog() {
@@ -673,7 +736,10 @@ function openVariantPicker(productId, trigger) {
     history.pushState({ ...history.state, catalogOverlay: "variant" }, "", window.location.href);
   }
   variantDialog.showModal();
-  requestAnimationFrame(() => variantSelect.focus());
+  requestAnimationFrame(() => {
+    refreshDialogScrollHint(variantDialog);
+    variantSelect.focus();
+  });
 }
 
 function closeVariantDialog(fromHistory = false) {
@@ -715,6 +781,7 @@ function openCart(trigger) {
     history.pushState({ ...history.state, catalogOverlay: "cart" }, "", window.location.href);
   }
   cartDialog.showModal();
+  requestAnimationFrame(() => refreshDialogScrollHint(cartDialog));
 }
 
 function closeCart(fromHistory = false) {
@@ -754,6 +821,7 @@ dialogAddCart.addEventListener("click", () => {
     dialogAddCart.classList.remove("is-added");
   }, 1600);
 });
+dialogVariantSelect.addEventListener("change", updateDialogWhatsAppLink);
 
 function openProduct(productId, trigger, replaceCurrent = false) {
   const product = products[productId];
@@ -770,6 +838,7 @@ function openProduct(productId, trigger, replaceCurrent = false) {
   dialog.querySelector("#dialog-title").textContent = product.name;
   dialog.querySelector("#dialog-price").innerHTML = `${product.oldPrice ? `<del>${product.oldPrice}</del>` : ""}<strong>${product.price}</strong>${product.discount ? `<span class="dialog-discount">${product.discount}</span>` : ""}`;
   populateVariantSelect(dialogVariantSelect, product);
+  updateDialogWhatsAppLink();
 
   const detailsContainer = dialog.querySelector("#dialog-details");
   detailsContainer.replaceChildren(...product.details.map((detail) => {
@@ -777,9 +846,6 @@ function openProduct(productId, trigger, replaceCurrent = false) {
     paragraph.textContent = detail;
     return paragraph;
   }));
-
-  const message = `Olá! Quero pedir ${product.name} (${product.price}).`;
-  dialog.querySelector("#dialog-whatsapp").href = `https://wa.me/5581971176297?text=${encodeURIComponent(message)}`;
 
   const productIds = Object.keys(products);
   const currentIndex = productIds.indexOf(productId);
@@ -824,18 +890,10 @@ function openProduct(productId, trigger, replaceCurrent = false) {
     relatedCartButton.setAttribute("aria-label", `Escolher quantidade e adicionar ${relatedProduct.name} ao carrinho`);
     relatedCartButton.innerHTML = cartIcon;
 
-    const relatedMessage = `Olá! Quero pedir ${relatedProduct.name} (${relatedProduct.price}).`;
-    const whatsappLink = document.createElement("a");
-    whatsappLink.className = "related-product__whatsapp";
-    whatsappLink.href = `https://wa.me/5581971176297?text=${encodeURIComponent(relatedMessage)}`;
-    whatsappLink.target = "_blank";
-    whatsappLink.rel = "noreferrer";
-    whatsappLink.innerHTML = `${whatsappIcon}<span>Pedir no WhatsApp</span>`;
-
     detailsButton.addEventListener("click", () => openProduct(relatedId, detailsButton, true));
     relatedCartButton.addEventListener("click", () => openVariantPicker(relatedId, relatedCartButton));
     imageButton.addEventListener("click", () => openImageLightbox(getProductImages(relatedProduct), relatedProduct.name, imageButton));
-    actions.append(detailsButton, relatedCartButton, whatsappLink);
+    actions.append(detailsButton, relatedCartButton);
     relatedCard.append(imageButton, name, price, actions);
     return relatedCard;
   }));
@@ -847,6 +905,7 @@ function openProduct(productId, trigger, replaceCurrent = false) {
     }
     dialog.showModal();
   }
+  requestAnimationFrame(() => refreshDialogScrollHint(dialog));
 }
 
 document.querySelectorAll(".details-button[data-product]").forEach((button) => {

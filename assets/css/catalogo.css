@@ -430,11 +430,11 @@ main {
   position: absolute;
   z-index: 2;
   top: 50%;
-  right: 0;
+  right: clamp(0.4rem, 1.2vw, 0.75rem);
   width: clamp(10rem, 28vw, 13rem);
   height: 100%;
   min-height: 0;
-  transform: translateY(-50%);
+  transform: translateY(calc(-50% - 0.35rem));
 }
 
 .hero-magnet {
@@ -445,30 +445,30 @@ main {
 }
 
 .hero-magnet--square-one {
-  z-index: 1;
-  top: 5%;
+  z-index: 2;
+  top: 22%;
   right: 24%;
   left: auto;
-  width: clamp(5.5rem, 11vw, 7rem);
+  width: clamp(4rem, 8vw, 5.1rem);
   transform: rotate(-8deg);
 }
 
 .hero-magnet--square-two {
-  z-index: 2;
-  top: 15%;
+  z-index: 1;
+  top: 32%;
   right: 0;
   bottom: auto;
   left: auto;
-  width: clamp(6.75rem, 13vw, 8.3rem);
-  transform: translateX(20.7%) rotate(7deg);
+  width: clamp(4.5rem, 8.7vw, 5.55rem);
+  transform: translateX(20.7%) rotate(12deg);
 }
 
 .hero-magnet--round {
   z-index: 3;
-  right: 33%;
-  bottom: 34%;
+  right: 20%;
+  bottom: 13%;
   left: auto;
-  width: clamp(3.3rem, 6.5vw, 4.3rem);
+  width: clamp(3.7rem, 7.2vw, 4.7rem);
 }
 
 .catalog-tools {
@@ -730,38 +730,6 @@ main {
   line-height: 1.5;
 }
 
-.product-card__whatsapp {
-  display: inline-flex;
-  width: 100%;
-  min-height: 2.35rem;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 0.5rem;
-  margin-top: 0.5rem;
-  padding: 0.38rem 0.8rem;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #08b63f, #14c94b);
-  box-shadow: 0 0.55rem 1.15rem rgb(13 184 65 / 24%);
-  color: #fff;
-  font-size: clamp(0.72rem, 2.6vw, 0.92rem);
-  font-weight: 800;
-  line-height: 1.2;
-  text-align: center;
-  text-decoration: none;
-}
-
-.product-card__whatsapp span {
-  flex: 1;
-  text-align: left;
-}
-
-.product-card__whatsapp:hover {
-  background: linear-gradient(135deg, #079f37, #10b641);
-  box-shadow: 0 0.7rem 1.35rem rgb(13 184 65 / 32%);
-  transform: translateY(-0.08rem);
-}
-
-.product-card__whatsapp svg,
 .dialog-content > a svg {
   width: 1.3rem;
   height: 1.3rem;
@@ -1126,6 +1094,55 @@ main {
   backdrop-filter: blur(0.35rem);
 }
 
+.dialog-scroll-hint {
+  position: fixed;
+  z-index: 12;
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  place-items: center;
+  border: 2px solid rgb(255 255 255 / 92%);
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+  box-shadow: 0 0.75rem 1.8rem rgb(77 37 45 / 32%);
+  color: #fff;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  animation: dialog-scroll-hint-bounce 1.4s ease-in-out infinite;
+}
+
+.dialog-scroll-hint:hover {
+  background: var(--rose-dark);
+}
+
+.dialog-scroll-hint svg {
+  width: 1.45rem;
+  height: 1.45rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.25;
+}
+
+@keyframes dialog-scroll-hint-bounce {
+  0%,
+  100% {
+    transform: translate(-50%, -55%);
+  }
+
+  50% {
+    transform: translate(-50%, -35%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog-scroll-hint {
+    animation: none;
+  }
+}
+
 .dialog-close {
   position: absolute;
   z-index: 2;
@@ -1349,7 +1366,7 @@ main {
   width: 100%;
   gap: 0.45rem;
   margin-top: 1.5rem;
-  border-radius: 0.4rem;
+  border-radius: 999px;
   background: #22aa4b;
   font-size: 1rem;
 }
@@ -1445,8 +1462,7 @@ main {
 }
 
 .related-product__details,
-.related-product__cart,
-.related-product__whatsapp {
+.related-product__cart {
   display: inline-flex;
   width: 100%;
   min-height: 2.05rem;
@@ -1474,27 +1490,6 @@ main {
   box-shadow: 0 0.35rem 0.75rem rgb(208 112 128 / 22%);
   color: #fff;
   cursor: pointer;
-}
-
-.related-product__whatsapp {
-  gap: 0.25rem;
-  justify-content: flex-start;
-  border: 0;
-  background: linear-gradient(135deg, #08b63f, #14c94b);
-  box-shadow: 0 0.35rem 0.75rem rgb(13 184 65 / 22%);
-  color: #fff;
-}
-
-.related-product__whatsapp span {
-  flex: 1;
-  text-align: left;
-}
-
-.related-product__whatsapp svg {
-  width: 0.9rem;
-  height: 0.9rem;
-  flex: 0 0 auto;
-  fill: currentcolor;
 }
 
 .image-lightbox {
@@ -1956,31 +1951,31 @@ main {
   }
 
   .catalog-hero__magnets {
-    right: 0;
+    right: 0.4rem;
     width: 10rem;
     min-height: 0;
   }
 
   .hero-magnet--square-one {
-    top: 4%;
+    top: 22%;
     right: 24%;
     left: auto;
-    width: 5.5rem;
+    width: 4rem;
   }
 
   .hero-magnet--square-two {
-    top: 15%;
+    top: 32%;
     right: 0;
     bottom: auto;
     left: auto;
-    width: 6.75rem;
+    width: 4.5rem;
   }
 
   .hero-magnet--round {
-    right: 33%;
-    bottom: 34%;
+    right: 20%;
+    bottom: 13%;
     left: auto;
-    width: 3.3rem;
+    width: 3.7rem;
   }
 
   .category-filters {

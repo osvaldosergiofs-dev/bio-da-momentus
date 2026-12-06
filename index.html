@@ -88,6 +88,7 @@
         left: 0;
         overflow: hidden;
         padding-block: 1rem 2.75rem;
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
         mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
       }
 
@@ -113,7 +114,7 @@
 
         display: block;
         width: auto;
-        height: clamp(5.5rem, 14vw, 8rem);
+        height: clamp(4.4rem, 11.2vw, 6.4rem);
         flex: none;
         backface-visibility: hidden;
         filter: drop-shadow(0 0.5rem 0.75rem rgb(106 39 55 / 18%));
@@ -370,20 +371,20 @@
       <div class="momentus-marquee is-preparing" role="region" aria-label="Modelos de ímãs personalizados">
         <div class="momentus-marquee__track">
           <div class="momentus-marquee__group">
-            <img src="assets/images/marquee/ima-quadrado-aniversario.png" alt="Ímã quadrado personalizado de aniversário" width="1312" height="1199">
-            <img src="assets/images/marquee/ima-quadrado-familia.png" alt="Ímã quadrado personalizado de família" width="1312" height="1199">
-            <img src="assets/images/marquee/ima-quadrado-praia.png" alt="Ímã quadrado personalizado de praia" width="1312" height="1199">
-            <img src="assets/images/marquee/ima-redondo-casamento.png" alt="Ímã redondo personalizado de casamento" width="1254" height="1254">
-            <img src="assets/images/marquee/ima-redondo-girassois.png" alt="Ímã redondo personalizado com girassóis" width="1254" height="1254">
-            <img src="assets/images/marquee/ima-redondo-viagem.png" alt="Ímã redondo personalizado de viagem" width="1254" height="1254">
+            <img src="assets/images/marquee/ima-quadrado-familia.png" alt="Ímã quadrado personalizado de família" width="800" height="800">
+            <img src="assets/images/marquee/ima-quadrado-formanda.png" alt="Ímã quadrado personalizado de formatura" width="800" height="800">
+            <img src="assets/images/marquee/ima-quadrado-calendario.png" alt="Calendário magnético personalizado" width="800" height="800">
+            <img src="assets/images/marquee/ima-redondo-mae-filha.png" alt="Ímã redondo personalizado de mãe e filha" width="800" height="800">
+            <img src="assets/images/marquee/ima-redondo-formatura.png" alt="Ímã redondo personalizado de formatura" width="800" height="800">
+            <img src="assets/images/marquee/ima-quadrado-formatura.png" alt="Ímã quadrado personalizado de formatura infantil" width="800" height="800">
           </div>
           <div class="momentus-marquee__group" aria-hidden="true">
-            <img src="assets/images/marquee/ima-quadrado-aniversario.png" alt="" width="1312" height="1199">
-            <img src="assets/images/marquee/ima-quadrado-familia.png" alt="" width="1312" height="1199">
-            <img src="assets/images/marquee/ima-quadrado-praia.png" alt="" width="1312" height="1199">
-            <img src="assets/images/marquee/ima-redondo-casamento.png" alt="" width="1254" height="1254">
-            <img src="assets/images/marquee/ima-redondo-girassois.png" alt="" width="1254" height="1254">
-            <img src="assets/images/marquee/ima-redondo-viagem.png" alt="" width="1254" height="1254">
+            <img src="assets/images/marquee/ima-quadrado-familia.png" alt="" width="800" height="800">
+            <img src="assets/images/marquee/ima-quadrado-formanda.png" alt="" width="800" height="800">
+            <img src="assets/images/marquee/ima-quadrado-calendario.png" alt="" width="800" height="800">
+            <img src="assets/images/marquee/ima-redondo-mae-filha.png" alt="" width="800" height="800">
+            <img src="assets/images/marquee/ima-redondo-formatura.png" alt="" width="800" height="800">
+            <img src="assets/images/marquee/ima-quadrado-formatura.png" alt="" width="800" height="800">
           </div>
         </div>
       </div>
@@ -412,6 +413,12 @@
         </a>
       </nav>
       <div class="momentus-actions">
+        <a class="momentus-action" href="catalogo.html" aria-label="Abrir catálogo">
+          <span class="momentus-action__icon momentus-action__icon--catalog" aria-hidden="true">
+            <img src="assets/images/brand/momentus-catalog-icon.png" alt="" width="1254" height="1254">
+          </span>
+          <span>Catálogo</span>
+        </a>
         <a class="momentus-action" href="https://wa.me/5581971176297" target="_blank" rel="noreferrer">
           <span class="momentus-action__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24">
@@ -419,12 +426,6 @@
             </svg>
           </span>
           <span>Fale pelo WhatsApp</span>
-        </a>
-        <a class="momentus-action" href="catalogo.html" aria-label="Abrir catálogo">
-          <span class="momentus-action__icon momentus-action__icon--catalog" aria-hidden="true">
-            <img src="assets/images/brand/momentus-catalog-icon.png" alt="" width="1254" height="1254">
-          </span>
-          <span>Catálogo</span>
         </a>
       </div>
       <p class="momentus-message" style="transform: translate(0px, 8px);">
@@ -486,6 +487,27 @@
         updateMarqueeCurve();
       }
 
+      function waitForMarqueeImage(image) {
+        const waitForLoad = image.complete
+          ? Promise.resolve()
+          : new Promise((resolve) => {
+              image.addEventListener("load", resolve, { once: true });
+              image.addEventListener("error", resolve, { once: true });
+            });
+
+        return waitForLoad.then(() => {
+          if (typeof image.decode !== "function" || image.naturalWidth === 0) return;
+          return image.decode().catch(() => undefined);
+        });
+      }
+
+      async function startMarquee() {
+        await Promise.all(marqueeImages.map(waitForMarqueeImage));
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+        syncMarqueeMotion();
+        marquee.classList.remove("is-preparing");
+      }
+
       window.addEventListener("resize", () => {
         needsMeasurement = true;
 
@@ -494,8 +516,7 @@
         }
       });
       reducedMotion.addEventListener("change", syncMarqueeMotion);
-      syncMarqueeMotion();
-      marquee.classList.remove("is-preparing");
+      startMarquee();
     </script>
   
 
