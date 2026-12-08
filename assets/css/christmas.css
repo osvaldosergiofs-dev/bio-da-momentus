@@ -140,6 +140,17 @@ body.christmas-mode .catalog-christmas-divider {
   pointer-events: none;
 }
 
+@media (min-width: 48rem) {
+  body.christmas-mode .catalog-christmas-divider {
+    width: min(32rem, calc(100% - 4rem));
+    height: 3rem;
+    margin-top: 0.15rem;
+    margin-bottom: -1.8rem;
+    transform: translateY(0.6rem);
+  }
+
+}
+
 body.christmas-mode .floating-whatsapp::after {
   position: absolute;
   z-index: 2;
@@ -187,6 +198,19 @@ body.christmas-mode .related-product__details::after {
   right: -0.25rem;
   width: 2.35rem;
   height: 2.35rem;
+}
+
+@media (min-width: 48rem) {
+  body.christmas-mode .details-button::after {
+    top: -0.12rem;
+    right: 0.8rem;
+    width: 2.3rem;
+    height: 2.3rem;
+  }
+
+  body.christmas-mode .related-product__details::after {
+    right: 0.65rem;
+  }
 }
 
 @keyframes christmas-snowfall {
