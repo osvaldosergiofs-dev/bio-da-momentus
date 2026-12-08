@@ -1,15 +1,6 @@
-/*
- * Ambientação natalina da Momentus.
- * Todos os seletores dependem de .christmas-mode; com o modo desligado,
- * este arquivo não altera a apresentação original do site.
- */
+/* Ambientação sazonal mínima: somente neve e logos natalinas. */
 
 body.christmas-mode {
-  --christmas-red: #a6404d;
-  --christmas-green: #315f4b;
-  --christmas-green-light: #527b62;
-  --christmas-gold: #d6ab55;
-  --christmas-cream: #fff8e8;
   overflow-x: clip;
 }
 
@@ -28,63 +19,6 @@ body.christmas-mode {
   overflow: visible;
 }
 
-/* Cordão de luzes: fica sobre o cabeçalho sem reservar espaço no layout. */
-.christmas-lights {
-  position: fixed;
-  z-index: 80;
-  top: 0;
-  left: 0;
-  display: flex;
-  width: 100%;
-  height: 2rem;
-  align-items: flex-start;
-  justify-content: space-around;
-  padding: 0 clamp(0.35rem, 2vw, 1.5rem);
-  filter: drop-shadow(0 0.2rem 0.25rem rgb(67 42 36 / 18%));
-}
-
-.christmas-lights::before {
-  position: absolute;
-  top: -0.35rem;
-  right: -2%;
-  left: -2%;
-  height: 1rem;
-  border-bottom: 2px solid rgb(49 95 75 / 78%);
-  border-radius: 0 0 50% 50%;
-  content: "";
-}
-
-.christmas-light {
-  --light-color: #f6d678;
-  position: relative;
-  width: clamp(0.42rem, 1.1vw, 0.62rem);
-  height: clamp(0.72rem, 1.7vw, 1rem);
-  margin-top: 0.58rem;
-  border-radius: 48% 48% 55% 55%;
-  background: var(--light-color);
-  box-shadow: 0 0 0.25rem var(--light-color), 0 0 0.75rem var(--light-color);
-  animation: christmas-twinkle 2.4s ease-in-out infinite alternate;
-  transform-origin: 50% 0;
-}
-
-.christmas-light::before {
-  position: absolute;
-  top: -0.27rem;
-  left: 50%;
-  width: 0.38rem;
-  height: 0.32rem;
-  border-radius: 0.1rem 0.1rem 0 0;
-  background: #3e6652;
-  content: "";
-  transform: translateX(-50%);
-}
-
-.christmas-light:nth-child(4n + 1) { --light-color: #e8c15d; animation-delay: -0.3s; }
-.christmas-light:nth-child(4n + 2) { --light-color: #d96872; animation-delay: -1.4s; }
-.christmas-light:nth-child(4n + 3) { --light-color: #f8f1d8; animation-delay: -2s; }
-.christmas-light:nth-child(4n) { --light-color: #68a17d; animation-delay: -0.85s; }
-
-/* Neve leve, fixa ao fundo e gerada uma única vez pelo módulo. */
 .christmas-snow {
   position: fixed;
   z-index: 0;
@@ -118,114 +52,47 @@ body.christmas-mode {
   text-shadow: 0 0 0.35rem rgb(255 255 255 / 50%);
 }
 
-/* Bolas penduradas: concentradas no topo, sem alcançar os controles. */
-.christmas-hanging-ornaments {
-  position: fixed;
-  z-index: 44;
-  top: 0;
-  left: 18%;
-  display: flex;
-  width: 64%;
-  justify-content: space-between;
-}
-
-.christmas-hanging-ornament {
-  --ornament-color: #b94b57;
-  position: relative;
-  display: block;
-  width: clamp(1.15rem, 2vw, 1.65rem);
-  height: clamp(1.15rem, 2vw, 1.65rem);
-  margin-top: clamp(2.65rem, 4.8vw, 4.2rem);
-  border: 1px solid rgb(255 255 255 / 46%);
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 35% 28%, rgb(255 255 255 / 88%) 0 7%, transparent 8%),
-    var(--ornament-color);
-  box-shadow: inset -0.2rem -0.2rem 0.35rem rgb(72 31 37 / 18%), 0 0.3rem 0.65rem rgb(62 35 39 / 17%);
-  animation: christmas-ornament-sway 4.8s ease-in-out var(--ornament-delay) infinite;
-  transform-origin: 50% calc(clamp(2.65rem, 4.8vw, 4.2rem) * -1);
-}
-
-.christmas-hanging-ornament::before {
-  position: absolute;
-  right: 50%;
-  bottom: 100%;
-  width: 1px;
-  height: clamp(2.65rem, 4.8vw, 4.2rem);
-  background: linear-gradient(rgb(214 171 85 / 25%), rgb(214 171 85 / 88%));
-  content: "";
-}
-
-.christmas-hanging-ornament::after {
-  position: absolute;
-  bottom: calc(100% - 0.12rem);
-  left: 50%;
-  width: 0.5rem;
-  height: 0.32rem;
-  border-radius: 0.12rem 0.12rem 0 0;
-  background: var(--christmas-gold);
-  content: "";
-  transform: translateX(-50%);
-}
-
-.christmas-hanging-ornament--gold { --ornament-color: #d6ab55; }
-.christmas-hanging-ornament--green { --ornament-color: #527b62; }
-
-body.christmas-internal .christmas-hanging-ornaments {
-  left: 29%;
-  width: 42%;
-}
-
-body.christmas-internal .christmas-hanging-ornament:nth-child(2) { visibility: hidden; }
-
-/* Ramos vetoriais discretos nas extremidades da janela. */
-.christmas-sprig {
-  position: fixed;
-  z-index: 46;
-  top: clamp(1rem, 2vw, 1.75rem);
-  width: clamp(5.6rem, 11vw, 9rem);
-  color: var(--christmas-green);
-  filter: drop-shadow(0 0.35rem 0.45rem rgb(55 54 38 / 16%));
-}
-
-.christmas-sprig--left { left: -0.7rem; }
-.christmas-sprig--right { right: -0.7rem; transform: scaleX(-1); }
-.christmas-sprig svg { display: block; width: 100%; height: auto; overflow: visible; }
-
-/* Nas páginas internas, os ramos abraçam a marca e deixam os controles livres. */
-body.christmas-internal .christmas-sprig {
-  width: clamp(4.75rem, 7vw, 6.5rem);
-}
-
-body.christmas-internal .christmas-sprig--left {
-  right: auto;
-  left: calc(50% - clamp(9rem, 18vw, 16rem));
-}
-
-body.christmas-internal .christmas-sprig--right {
-  right: calc(50% - clamp(9rem, 18vw, 16rem));
-  left: auto;
-}
-
-/* A logo natalina fornecida é exibida inteira, sem recorte ou distorção. */
+/* A logo natalina é exibida inteira, sem recorte ou distorção. */
 body.christmas-mode .momentus-logo {
-  bottom: -2.25rem;
-  width: clamp(9.5rem, 25vw, 12.5rem);
+  bottom: -2.75rem;
+  width: clamp(8.5rem, 24vw, 11rem);
   overflow: visible;
-  aspect-ratio: 500 / 333;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
+  aspect-ratio: 1;
+  border: clamp(0.55rem, 1.25vw, 0.75rem) solid var(--momentus-background);
+  border-radius: 50%;
+  background: var(--momentus-background);
+  box-shadow: inset 0 0 0 0.2rem #fff;
+  isolation: isolate;
 }
 
 body.christmas-mode .momentus-logo img {
-  width: 100%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 91%;
   height: auto;
-  aspect-ratio: 500 / 333;
+  max-height: 91%;
+  aspect-ratio: auto;
   border: 0;
   border-radius: 0;
   object-fit: contain;
   filter: drop-shadow(0 0.35rem 0.45rem rgb(119 69 69 / 16%));
+  transform: translate(-50%, -57%);
+}
+
+body.christmas-mode .momentus-logo::after {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: -1.6rem;
+  left: 0;
+  width: 76%;
+  height: 36%;
+  margin: auto;
+  background: url("../images/brand/christmas-logo-bow.png") center / contain no-repeat;
+  content: "";
+  filter: drop-shadow(0 0.18rem 0.2rem rgb(119 69 69 / 15%));
+  pointer-events: none;
 }
 
 body.christmas-mode .catalog-logo img,
@@ -233,293 +100,93 @@ body.christmas-mode .catalog-footer__brand img {
   object-fit: contain;
 }
 
-.christmas-sparkle {
-  position: fixed;
-  z-index: 47;
-  color: var(--christmas-gold);
-  font-size: clamp(0.65rem, 1.25vw, 1rem);
-  line-height: 1;
-  text-shadow: 0 0 0.55rem rgb(214 171 85 / 65%);
-  animation: christmas-sparkle 2.8s ease-in-out infinite;
-}
-
-.christmas-sparkle--one { top: 5.4rem; left: clamp(4.6rem, 10vw, 8.5rem); }
-.christmas-sparkle--two { top: 3.9rem; right: clamp(4.8rem, 11vw, 9rem); animation-delay: -1.15s; }
-.christmas-sparkle--three { top: 9.5rem; right: clamp(1rem, 4vw, 3rem); animation-delay: -2.1s; }
-
-/* Acabamento nas áreas de destaque, sem alterar suas dimensões. */
-body.christmas-mode .catalog-hero,
-body.christmas-mode .about-hero,
-body.christmas-mode .momentus-intro {
-  isolation: isolate;
-}
-
-.christmas-bauble {
-  position: absolute;
-  z-index: 0;
-  right: clamp(0.75rem, 3vw, 2rem);
-  bottom: clamp(0.65rem, 2vw, 1.5rem);
-  display: block;
-  width: clamp(2.5rem, 5vw, 4rem);
-  height: clamp(2.5rem, 5vw, 4rem);
-  border: 1px solid rgb(214 171 85 / 28%);
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 38% 34%, rgb(255 255 255 / 80%) 0 5%, transparent 6%),
-    linear-gradient(145deg, rgb(216 104 114 / 16%), rgb(214 171 85 / 28%));
-  box-shadow: inset 0 0 0 0.35rem rgb(255 255 255 / 12%), 0 0.6rem 1rem rgb(119 69 69 / 8%);
-  opacity: 0.82;
-  pointer-events: none;
-}
-
-.christmas-bauble::before {
-  position: absolute;
-  top: -0.45rem;
-  left: 50%;
-  width: 0.85rem;
-  height: 0.55rem;
-  border-radius: 0.15rem 0.15rem 0 0;
-  background: var(--christmas-gold);
-  content: "";
-  transform: translateX(-50%);
-}
-
-/* Segundo cordão, curto e delicado, nos heros internos. */
-.christmas-feature-lights {
-  position: absolute;
-  z-index: 4;
-  right: 0;
-  bottom: 0.28rem;
-  left: 0;
-  display: flex;
-  height: 0.8rem;
-  align-items: flex-end;
-  justify-content: space-around;
-  border-top: 1px solid rgb(49 95 75 / 30%);
-}
-
-.christmas-feature-lights i {
-  --feature-light: #f5d479;
-  display: block;
-  width: 0.36rem;
-  height: 0.55rem;
-  border-radius: 45% 45% 55% 55%;
-  background: var(--feature-light);
-  box-shadow: 0 0 0.35rem var(--feature-light);
-  animation: christmas-feature-glow 2.7s ease-in-out infinite alternate;
-}
-
-.christmas-feature-lights i:nth-child(3n + 2) { --feature-light: #db7884; animation-delay: -0.8s; }
-.christmas-feature-lights i:nth-child(3n) { --feature-light: #70a184; animation-delay: -1.6s; }
-
-.christmas-bells {
-  position: absolute;
-  z-index: 3;
-  top: 0.55rem;
-  left: 50%;
-  width: clamp(2.8rem, 5vw, 4.3rem);
-  filter: drop-shadow(0 0.28rem 0.35rem rgb(82 43 35 / 16%));
-  opacity: 0.88;
-  transform: translateX(-50%);
-}
-
-.christmas-bells svg { display: block; width: 100%; height: auto; }
-
-/* Meia e bengala decoram somente o canto da primeira seção principal. */
-.christmas-stocking,
-.christmas-candy-cane {
-  position: absolute;
-  z-index: 1;
-  display: block;
-  pointer-events: none;
-}
-
-.christmas-stocking {
-  top: -0.6rem;
-  right: clamp(0.55rem, 2.2vw, 1.8rem);
-  width: clamp(1.6rem, 3vw, 2.25rem);
-  height: clamp(2.3rem, 4vw, 3.1rem);
-  border-radius: 0.2rem 0.2rem 0.85rem 0.35rem;
-  background: linear-gradient(155deg, #c6535f, #a6404d);
-  box-shadow: 0 0.35rem 0.65rem rgb(80 36 42 / 15%);
-  transform: rotate(-9deg);
-}
-
-.christmas-stocking::before {
-  position: absolute;
-  top: -0.2rem;
-  right: -0.15rem;
-  left: -0.15rem;
-  height: 0.65rem;
-  border-radius: 0.2rem;
-  background: #fff9ef;
-  box-shadow: inset 0 -0.12rem 0.18rem rgb(119 69 69 / 10%);
-  content: "";
-}
-
-.christmas-stocking::after {
-  position: absolute;
-  right: -0.85rem;
-  bottom: -0.02rem;
-  width: 1.35rem;
-  height: 0.9rem;
-  border-radius: 0 80% 55% 45%;
-  background: #a6404d;
-  content: "";
-}
-
-.christmas-candy-cane {
-  bottom: 1.5rem;
-  left: clamp(0.45rem, 1.8vw, 1.35rem);
-  width: 0.8rem;
-  height: 3.4rem;
-  border-radius: 999px;
-  background: repeating-linear-gradient(145deg, #fff9ef 0 0.42rem, #c6535f 0.42rem 0.82rem);
-  box-shadow: 0 0.3rem 0.55rem rgb(80 36 42 / 13%);
-  opacity: 0.82;
-  transform: rotate(17deg);
-}
-
-.christmas-candy-cane::before {
-  position: absolute;
-  top: -0.05rem;
-  left: -0.72rem;
-  width: 1.15rem;
-  height: 1.2rem;
-  border: 0.34rem solid #c6535f;
-  border-right: 0;
-  border-bottom: 0;
-  border-radius: 999px 0 0;
-  content: "";
-}
-
-/* Tratamento especial para a campanha e os produtos de Natal. */
+/* Mantém a categoria sazonal em evidência sem tematizar os demais produtos. */
 body.christmas-mode .filter-chip[data-filter="edicao-natal"] {
-  border-color: rgb(214 171 85 / 72%);
-  background: linear-gradient(135deg, #fffdf7, #fff1f2);
-  box-shadow: inset 0 0 0 1px rgb(214 171 85 / 20%), 0 0.35rem 0.85rem rgb(119 69 69 / 8%);
+  border-color: #d6ab55;
+  background: linear-gradient(135deg, #fff, #fff7e5 55%, #fff0f2);
+  box-shadow: inset 0 0 0 1px rgb(214 171 85 / 22%), 0 0 0 0.14rem rgb(214 171 85 / 18%), 0 0.45rem 1rem rgb(166 64 77 / 13%);
+  color: #934651;
+  font-weight: 800;
 }
 
-body.christmas-mode .filter-chip[data-filter="edicao-natal"]::before {
-  margin-right: 0.1rem;
-  color: var(--christmas-gold);
-  content: "✦";
-  text-shadow: 0 0 0.45rem rgb(214 171 85 / 55%);
+body.christmas-mode .filter-chip[data-filter="edicao-natal"] .filter-chip__icon {
+  stroke: #c59638;
 }
 
 body.christmas-mode .filter-chip[data-filter="edicao-natal"]:hover,
 body.christmas-mode .filter-chip[data-filter="edicao-natal"].is-active {
-  border-color: #a6404d;
+  border-color: #e2bd6e;
   background: linear-gradient(135deg, #a6404d, #c96f7d);
+  box-shadow: inset 0 0 0 1px rgb(255 232 176 / 30%), 0 0 0 0.14rem rgb(214 171 85 / 22%), 0 0.55rem 1.1rem rgb(166 64 77 / 20%);
   color: #fff;
 }
 
-body.christmas-mode .product-card[data-category="edicao-natal"] {
-  border: 1px solid rgb(214 171 85 / 72%);
-  background: linear-gradient(180deg, rgb(255 255 255 / 96%), rgb(255 249 239 / 94%));
-  box-shadow: 0 0.8rem 2rem rgb(140 77 63 / 13%), inset 0 0 0 1px rgb(255 255 255 / 55%);
+body.christmas-mode .filter-chip[data-filter="edicao-natal"]:hover .filter-chip__icon,
+body.christmas-mode .filter-chip[data-filter="edicao-natal"].is-active .filter-chip__icon {
+  stroke: #ffe2a3;
 }
 
-body.christmas-mode .product-card[data-category="edicao-natal"] .product-card__category {
-  display: inline-flex;
-  width: fit-content;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.16rem 0.48rem;
-  border: 1px solid rgb(214 171 85 / 42%);
-  border-radius: 999px;
-  background: #fff8e8;
-  color: #9a4a4f;
+.catalog-christmas-divider {
+  display: none;
 }
 
-body.christmas-mode .product-card[data-category="edicao-natal"] .product-card__category::before {
-  color: var(--christmas-gold);
-  content: "✦";
-}
-
-body.christmas-mode .momentus-intro::before,
-body.christmas-mode .about-story::before,
-body.christmas-mode .catalog-section::before {
-  position: absolute;
-  z-index: 0;
-  top: 0.75rem;
-  left: clamp(0.8rem, 3vw, 2rem);
-  color: var(--christmas-gold);
-  content: "✦";
-  font-size: clamp(0.7rem, 1.5vw, 1rem);
-  opacity: 0.7;
-  text-shadow: 1.15rem 0.8rem 0 rgb(214 171 85 / 42%);
-  animation: christmas-sparkle 3.2s ease-in-out infinite;
+body.christmas-mode .catalog-christmas-divider {
+  display: block;
+  width: min(78vw, 32rem);
+  height: clamp(2.6rem, 10vw, 4rem);
+  margin: 0.25rem auto -2.2rem;
+  background: url("../images/brand/christmas-catalog-divider.png") center / 100% auto no-repeat;
+  filter: drop-shadow(0 0.2rem 0.22rem rgb(119 69 69 / 12%));
   pointer-events: none;
 }
 
-body.christmas-mode .about-story,
-body.christmas-mode .catalog-section {
-  position: relative;
+body.christmas-mode .floating-whatsapp::after {
+  position: absolute;
+  z-index: 2;
+  top: -1.52rem;
+  right: -0.95rem;
+  width: 4.25rem;
+  aspect-ratio: 3 / 2;
+  background: url("../images/brand/santa-hat-marquee.png") center / contain no-repeat;
+  content: "";
+  filter: drop-shadow(0 0.2rem 0.22rem rgb(78 36 42 / 20%));
+  pointer-events: none;
+  transform: rotate(8deg);
+  transform-origin: 50% 80%;
 }
 
-/* Pequeno presente no rodapé, desenhado inteiramente em CSS. */
-.christmas-gift {
+/* Bolas natalinas nos botões de detalhes, seguindo a referência enviada. */
+body.christmas-mode .details-button,
+body.christmas-mode .related-product__details {
+  position: relative;
+  overflow: hidden;
+  padding-right: 1.6rem;
+  isolation: isolate;
+  white-space: nowrap;
+}
+
+body.christmas-mode .details-button::after,
+body.christmas-mode .related-product__details::after {
   position: absolute;
   z-index: 1;
-  right: clamp(0.8rem, 3vw, 2.2rem);
-  bottom: clamp(0.75rem, 2vw, 1.5rem);
-  width: 2.1rem;
-  height: 1.75rem;
-  border-radius: 0.18rem;
-  background: var(--christmas-red);
-  box-shadow: inset 0.76rem 0 var(--christmas-gold), 0 0.3rem 0.65rem rgb(61 36 38 / 16%);
-}
-
-.christmas-gift::before {
-  position: absolute;
-  top: -0.28rem;
-  left: -0.12rem;
-  width: 2.34rem;
-  height: 0.4rem;
-  border-radius: 0.12rem;
-  background: #b94b57;
+  top: -0.22rem;
+  right: -0.28rem;
+  width: 2.55rem;
+  height: 2.55rem;
+  background: url("../images/brand/christmas-detail-ornaments.png") center / contain no-repeat;
   content: "";
+  pointer-events: none;
 }
 
-.christmas-gift::after {
-  position: absolute;
-  top: -0.82rem;
-  left: 0.64rem;
-  width: 0.68rem;
-  height: 0.68rem;
-  border: 0.22rem solid var(--christmas-gold);
-  border-radius: 70% 40% 70% 40%;
-  content: "";
-  transform: rotate(45deg);
+body.christmas-mode .related-product__details {
+  padding-right: 1.48rem;
 }
 
-body.christmas-mode .momentus-footer,
-body.christmas-mode .catalog-footer {
-  position: relative;
-}
-
-.christmas-sleigh {
-  position: absolute;
-  z-index: 0;
-  bottom: 0.35rem;
-  left: clamp(0.6rem, 2.5vw, 2rem);
-  width: clamp(10rem, 23vw, 19rem);
-  opacity: 0.78;
-  filter: drop-shadow(0 0.4rem 0.5rem rgb(71 37 41 / 11%));
-}
-
-.christmas-sleigh svg { display: block; width: 100%; height: auto; }
-
-body.christmas-mode .catalog-footer__content,
-body.christmas-mode .momentus-footer > :not(.christmas-sleigh):not(.christmas-gift) {
-  position: relative;
-  z-index: 1;
-}
-
-@keyframes christmas-twinkle {
-  0%, 28% { opacity: 0.55; filter: brightness(0.85); transform: rotate(-2deg) scale(0.92); }
-  65%, 100% { opacity: 1; filter: brightness(1.12); transform: rotate(2deg) scale(1); }
+body.christmas-mode .related-product__details::after {
+  top: -0.19rem;
+  right: -0.25rem;
+  width: 2.35rem;
+  height: 2.35rem;
 }
 
 @keyframes christmas-snowfall {
@@ -527,55 +194,9 @@ body.christmas-mode .momentus-footer > :not(.christmas-sleigh):not(.christmas-gi
   to { transform: translate3d(var(--snow-drift), 122vh, 0) rotate(240deg); }
 }
 
-@keyframes christmas-sparkle {
-  0%, 100% { opacity: 0.35; transform: scale(0.75) rotate(0deg); }
-  50% { opacity: 1; transform: scale(1.08) rotate(15deg); }
-}
-
-@keyframes christmas-ornament-sway {
-  0%, 100% { transform: rotate(-3deg); }
-  50% { transform: rotate(3deg); }
-}
-
-@keyframes christmas-feature-glow {
-  from { opacity: 0.48; filter: brightness(0.85); }
-  to { opacity: 1; filter: brightness(1.16); }
-}
-
-@media (max-width: 42rem) {
-  .christmas-light:nth-child(even) { display: none; }
-  .christmas-sprig { width: 5.25rem; opacity: 0.9; }
-  body.christmas-internal .christmas-sprig { display: none; }
-  body.christmas-internal .christmas-hanging-ornaments { left: 23%; width: 54%; }
-  .christmas-hanging-ornament { transform: scale(0.78); }
-  .christmas-bells { top: 0.3rem; width: 2.35rem; opacity: 0.68; }
-  .christmas-stocking { right: 0.4rem; transform: rotate(-9deg) scale(0.78); transform-origin: 100% 0; }
-  .christmas-candy-cane { display: none; }
-  .christmas-sleigh { width: 8.5rem; opacity: 0.5; }
-  .christmas-sparkle--three { display: none; }
-  .christmas-gift { right: 0.75rem; transform: scale(0.82); transform-origin: 100% 100%; }
-}
-
-@media (max-width: 24rem) {
-  .christmas-sprig { width: 4.35rem; }
-  .christmas-sparkle--one,
-  .christmas-sparkle--two { display: none; }
-  .christmas-hanging-ornaments { display: none; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .christmas-light,
-  .christmas-snowflake,
-  .christmas-sparkle,
-  .christmas-hanging-ornament,
-  .christmas-feature-lights i,
-  body.christmas-mode .momentus-intro::before,
-  body.christmas-mode .about-story::before,
-  body.christmas-mode .catalog-section::before {
-    animation: none !important;
+  .christmas-snowflake {
+    display: none;
+    animation: none;
   }
-
-  .christmas-snowflake { display: none; }
-  .christmas-light { opacity: 0.82; filter: none; transform: none; }
-  .christmas-hanging-ornament { transform: none; }
 }

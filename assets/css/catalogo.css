@@ -681,6 +681,50 @@ main {
   stroke-width: 1.8;
 }
 
+/* Ícone personalizado usado em todos os carrinhos do site. */
+.header-cart-button > svg,
+.product-card__cart > svg,
+.dialog-add-cart > svg,
+.variant-dialog__add > svg,
+.related-product__cart > svg,
+.cart-empty > svg {
+  display: none;
+}
+
+.header-cart-button::before,
+.product-card__cart::before,
+.dialog-add-cart::before,
+.variant-dialog__add::before,
+.related-product__cart::before,
+.cart-empty::before {
+  display: block;
+  flex: 0 0 auto;
+  background: currentcolor;
+  content: "";
+  -webkit-mask: url("../images/brand/christmas-cart-icon.png") center / contain no-repeat;
+  mask: url("../images/brand/christmas-cart-icon.png") center / contain no-repeat;
+}
+
+.header-cart-button::before {
+  width: 1.9rem;
+  height: 1.9rem;
+}
+
+.product-card__cart::before,
+.dialog-add-cart::before,
+.variant-dialog__add::before,
+.related-product__cart::before {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.cart-empty::before {
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 0.75rem;
+  color: var(--rose);
+}
+
 .product-card__content {
   display: flex;
   flex: 1;
