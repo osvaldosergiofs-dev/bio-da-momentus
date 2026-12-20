@@ -3,7 +3,7 @@ const products = {
     name: "Porta-retrato magnético",
     category: "Presentes",
     price: "R$ 68,60",
-    image: "assets/images/catalog/porta-retrato-magnetico.png",
+    image: "assets/images/catalog/porta-retrato-magnetico.jpg",
     variants: [
       { id: "porta-retrato-4-foto-imas", label: "Porta-retrato + 4 foto ímãs", price: 68.6 }
     ],
