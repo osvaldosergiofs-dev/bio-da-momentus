@@ -1,4 +1,18 @@
 const products = {
+  "porta-retrato-magnetico": {
+    name: "Porta-retrato magnético",
+    category: "Presentes",
+    price: "R$ 68,60",
+    image: "assets/images/catalog/porta-retrato-magnetico.png",
+    variants: [
+      { id: "porta-retrato-4-foto-imas", label: "Porta-retrato + 4 foto ímãs", price: 68.6 }
+    ],
+    summary: "Acompanha o porta-retrato e 4 foto ímãs personalizados.",
+    details: [
+      "Acompanha o porta-retrato magnético + 4 foto ímãs personalizados.",
+      "Uma forma especial de reunir quatro momentos inesquecíveis em uma peça afetiva para presentear ou decorar seu cantinho."
+    ]
+  },
   "arvore-de-memoria": {
     name: "Árvore de memória",
     category: "Edição Natal",
